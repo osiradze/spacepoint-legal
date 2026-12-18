@@ -45,31 +45,36 @@ footer{padding-block:1.6rem 3rem;border-top:1px solid var(--line);display:flex;j
 <circle cx="329" cy="30" r="23" fill="url(#a)"/><circle cx="329" cy="30" r="4" fill="white"/>
 </svg>
 <h1>Privacy Policy</h1>
-<p class="meta">Otar Siradze · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+<p class="meta">Otar Siradze · Updated <time datetime="2026-12-18">18 December 2026</time></p>
 </header>
 <section class="intro">
-<p>SpacePoint saves your progress on your Android device. If you sign in to Google Play Games, it also syncs your progress with Google. The game uses Firebase for gameplay statistics and crash reports, even when you play signed out.</p>
-<nav aria-label="On this page"><a href="#data">Data and services</a><a href="#choices">Reset or delete data</a><a href="#contact">Contact</a></nav>
+<p>SpacePoint saves your progress on your Android device. If you sign in to Google Play Games, it also syncs your progress with Google. The game sends gameplay statistics, graphics check results and crash reports to Firebase even when you play signed out.</p>
+<nav aria-label="On this page"><a href="#data">Data and services</a><a href="#recordings">Recordings</a><a href="#choices">Reset or delete data</a><a href="#contact">Contact</a></nav>
 </section>
 <section id="data">
 <h2>Progress and Google Play Games</h2>
-<p>SpacePoint stores your pilot rank, XP, skills, unlocked systems, scores, achievement progress and preferences on your device. Android may include progress and your language choice in backups or device transfers, depending on your settings.</p>
-<p>At launch, the game checks your Google Play Games sign-in status. Google may sign you in automatically based on your settings. SpacePoint uses your player ID to match saves and displays your gamer name and avatar. It keeps the player ID and last sync information on your device to reconcile progress between devices.</p>
-<p>When signed in, the game sends progress, including achievement counts, to Google Saved Games and submits eligible Galaxy and Career scores to Google Play Games. Other players may see your gamer profile and scores according to your visibility settings. Google also collects service usage and diagnostics to improve Play Games.</p>
+<p>SpacePoint stores your pilot rank, XP, skills, unlocked systems, scores, achievement progress and preferences on your device. The game also remembers which tutorial steps you’ve completed on this device. Android may include progress and your language choice in backups or device transfers, depending on your settings.</p>
+<p>At launch, the game checks your Google Play Games sign-in status. Google may sign you in automatically based on your settings. SpacePoint uses your player ID to match saves and displays your gamer name and avatar. It keeps your player ID and a copy of the last synced save on your device to match changes to the right account.</p>
+<p>When you sign in, SpacePoint syncs your progress with Google Saved Games. To combine Career Score across devices without counting points twice, the game labels each installation’s score with a random identifier. The saved game includes these identifiers and score totals.</p>
+<p>SpacePoint also submits eligible Galaxy and Career scores, achievement unlocks and progress toward achievements to Google Play Games. If you play signed out, the game can submit stored progress when you next sign in. Depending on your Play Games privacy settings, other players may see your gamer profile, scores and achievements. Google collects service usage and diagnostics to improve Play Games.</p>
 </section>
 <section>
 <h2>Gameplay analytics</h2>
 <p>Google Analytics for Firebase helps me understand where players get stuck, balance difficulty and improve performance. It collects app and session identifiers, device and app details, usage information and approximate location derived from your IP address.</p>
-<p>Events include run duration, planets completed, upgrades, deaths, scores, frame rates, language and settings changes, sign-in status and use of recording controls. SpacePoint disables advertising ID collection in Analytics. Its custom analytics events exclude your Play Games name and player ID, video files and file locations.</p>
+<p>Events include run duration, planets completed, upgrades, deaths, scores, frame rates, language and settings changes, and sign-in status. Analytics also receives events when you start or save a recording. SpacePoint disables advertising ID collection in Analytics. The game’s custom analytics events exclude your Play Games name and player ID, the contents of recordings and file locations.</p>
 </section>
 <section>
-<h2>Crashes and diagnostics</h2>
+<h2>Graphics checks and crash reports</h2>
+<p>The first time you open the game after installation, SpacePoint checks whether your device can run the game’s graphics programs (shaders). It saves the result on your device and reports it to Firebase <strong>even if every check passes</strong>. This helps me identify graphics problems across different devices.</p>
+<p>Analytics receives the outcome, how long the check took, the number of shaders checked, the number that failed, and the name of the first failed shader, if any. Crashlytics receives the result, graphics hardware and driver details, duration and names of failed shaders. If the app closes during the check, a report may also include Android’s reason for closing it. Later crash reports can include the saved result.</p>
 <p>Firebase Crashlytics automatically receives crash and freeze reports and certain recovered errors, including graphics failures. Reports can include installation and session identifiers, device model, Android and game versions, stack traces, graphics hardware and driver logs, and recent app events. I use these reports to diagnose problems and fix bugs.</p>
 <p>SpacePoint also keeps up to 12 recent diagnostic reports on your device. <strong>Settings → Share diagnostics</strong> lets you send a separate copy to an app or recipient you choose. This action is optional and independent of automatic reporting.</p>
 </section>
-<section>
+<section id="recordings">
 <h2>Gameplay recordings</h2>
-<p>When you start recording, SpacePoint saves a silent video of the game on your device. It does not record your microphone or other apps. SpacePoint does not automatically upload the video. If you share it, the receiving service handles the copy under its own policy.</p>
+<p>When you start a recording, SpacePoint captures gameplay video with music and sound effects directly from the game’s audio engine. <strong>It does not use your microphone or capture other apps’ audio or screens.</strong> If game sound is off or your device can’t encode the audio, the clip may have no sound.</p>
+<p>SpacePoint saves the MP4 video in <strong>Movies/SpacePoint</strong> on Android 10 and later. On Android 7–9, you choose a folder and the game remembers your choice and permission to access it for future recordings.</p>
+<p>SpacePoint does not automatically upload your recordings. If you share a recording, Android gives the app you select access to that video. That app’s privacy policy applies to the copy you share. Your own gallery or storage service may separately back up videos according to your settings.</p>
 </section>
 <section>
 <h2>Sharing, security and retention</h2>
@@ -81,8 +86,8 @@ footer{padding-block:1.6rem 3rem;border-top:1px solid var(--line);display:flex;j
 <section id="choices">
 <h2>How to reset or delete data</h2>
 <ol>
-<li><strong>Reset progress.</strong> Open SpacePoint → Settings → Reset progress. Choose Reset Pilot to restart your rank and skills, or Full reset to clear all game progress. A reset can replace your synced save on other devices. Scores and achievements already posted to Google Play remain there.</li>
-<li><strong>Remove local data.</strong> Clear SpacePoint’s app storage in Android settings or uninstall the game. Delete exported videos separately in your gallery or file manager. Android backups or a synced save can restore progress.</li>
+<li><strong>Reset progress.</strong> Open SpacePoint → Settings → Reset progress. Choose Reset Pilot to restart your rank and skills, or Full reset to clear all game progress. The game keeps a count of resets so changes can sync across your devices. A reset can replace your synced progress on other devices. Scores and achievements already posted to Google Play remain there. Resetting progress does not delete recordings or reports already sent to Firebase.</li>
+<li><strong>Remove local data.</strong> Clear SpacePoint’s app storage in Android settings or uninstall the game. Delete exported videos separately in your gallery or file manager and remove any backup copies from your storage service. Android backups or a synced save can restore progress.</li>
 <li><strong>Manage Google data.</strong> Use your Play Games profile to change visibility or <a href="https://support.google.com/googleplay/answer/9130646">delete data for SpacePoint</a>. Local progress can sync again if you sign back in. Remove remaining local copies before playing again if you want a fresh start.</li>
 </ol>
 </section>
